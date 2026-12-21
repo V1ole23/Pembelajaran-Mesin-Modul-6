@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+        deer       0.84      0.74      0.79       250
+       horse       0.77      0.86      0.81       250
+
+    accuracy                           0.80       500
+   macro avg       0.80      0.80      0.80       500
+weighted avg       0.80      0.80      0.80       500

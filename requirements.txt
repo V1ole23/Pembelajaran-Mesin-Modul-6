@@ -1,0 +1,10 @@
+streamlit
+tensorflow
+torch
+transformers
+pytorch-tabnet
+scikit-learn
+pandas
+numpy
+Pillow
+joblib

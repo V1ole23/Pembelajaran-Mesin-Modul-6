@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="{{ url_for('static', filename='js/upload.js') }}"
+      defer
+    ></script>
+
+    <title>Deer vs Horse Classification</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="container">
+        <h1>DeerHorse AI</h1>
+        <p>Image Classification Dashboard</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HERO -->
+      <section class="hero">
+        <h2>Deer vs Horse Classification</h2>
+
+        <p>
+          Klasifikasi gambar hewan menggunakan Convolutional Neural Network
+          (CNN). Unggah gambar untuk mengetahui hasil prediksi model.
+        </p>
+      </section>
+
+      <!-- MODEL INFORMATION -->
+      <section class="info-grid">
+        <div class="info-card">
+          <h3>Model Architecture</h3>
+          <p>CNN</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Input Image</h3>
+          <p>150 × 150</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Test Accuracy</h3>
+          <p>80%</p>
+        </div>
+      </section>
+
+      <!-- UPLOAD -->
+
+      <form method="POST" enctype="multipart/form-data">
+        <div class="upload-area" id="drop-area">
+          <h3>Upload Your Image</h3>
+
+          <p class="description">
+            Drag and drop gambar di sini atau pilih file.
+          </p>
+
+          <input
+            type="file"
+            name="image"
+            id="image-input"
+            accept=".jpg,.jpeg,.png"
+            required
+          />
+
+          <div id="preview-container" style="display: none">
+            <img
+              id="preview-image"
+              alt="Image Preview"
+              style="max-width: 100%; max-height: 450px; margin: 15px auto"
+            />
+
+            <p id="file-name"></p>
+
+            <button type="button" id="reset-button">Reset Image</button>
+          </div>
+
+          <br />
+
+          <button type="submit">Classify Image</button>
+        </div>
+      </form>
+
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <!-- IMAGE PREVIEW -->
+      {% if image_url %}
+
+      <div class="preview">
+        <h2>Uploaded Image</h2>
+
+        <img
+          src="{{ url_for('static', filename=image_url) }}"
+          alt="Uploaded Image"
+        />
+      </div>
+
+      {% endif %}
+
+      <!-- PREDICTION RESULT -->
+      {% if predicted_class %}
+      <div class="result">
+        <h2>Prediction Result</h2>
+        <h3>{{ predicted_class }}</h3>
+        <p class="confidence">Confidence: {{ "%.2f"|format(confidence) }}%</p>
+
+        <div class="progress">
+          <div class="progress-bar" style="--width: {{ confidence }}%;"></div>
+        </div>
+      </div>
+      {% endif %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>DeerHorse AI | CNN Image Classification Project</p>
+    </footer>
+  </body>
+</html>

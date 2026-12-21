@@ -1,0 +1,21 @@
+# Virtual Environment
+.venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Folder Upload Sementara (opsional, untuk aplikasi web/Flask/Streamlit)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Catatan: Aktifkan baris di bawah jika ukuran dataset terlalu besar untuk GitHub
+dataset/
+DeerHorse-Flask/dataset/
